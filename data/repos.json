@@ -39,6 +39,26 @@
       "stars": 0,
       "created_at": "2026-09-18T08:07:19Z",
       "pushed_at": "2026-09-18T08:07:21Z"
+    },
+    {
+      "name": "Fire-Detection-using-Open-CV-and-Temp-Sensor-in-Raspberry-Pi",
+      "url": "https://github.com/Masimba249/Fire-Detection-using-Open-CV-and-Temp-Sensor-in-Raspberry-Pi",
+      "description": "",
+      "language": "",
+      "topics": [],
+      "stars": 0,
+      "created_at": "2026-07-30T18:19:41Z",
+      "pushed_at": "2026-07-30T18:19:41Z"
+    },
+    {
+      "name": "Multimodal-Biometric-Data-Analysis",
+      "url": "https://github.com/Masimba249/Multimodal-Biometric-Data-Analysis",
+      "description": "analyzing a multimodal dataset that includes coded analysis of body language and facial datasets, particularly head movements and facial expressions.",
+      "language": "Jupyter Notebook",
+      "topics": [],
+      "stars": 1,
+      "created_at": "2026-07-29T11:56:59Z",
+      "pushed_at": "2026-07-29T14:57:42Z"
     }
   ]
 }
