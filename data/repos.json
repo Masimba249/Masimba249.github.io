@@ -31,26 +31,6 @@
       "pushed_at": "2026-11-27T07:10:05Z"
     },
     {
-      "name": "Stereo-vision-obstacle-avoidance-with-a-deterministic-control-link",
-      "url": "https://github.com/Masimba249/Stereo-vision-obstacle-avoidance-with-a-deterministic-control-link",
-      "description": "Stereo-vision obstacle avoidance with a deterministic control link Heavy compute on Linux, deterministic control on a microcontroller, a fieldbus between them, and an IT-layer protocol going north the architecture most industrial edge systems converge on.",
-      "language": "Python",
-      "topics": [],
-      "stars": 0,
-      "created_at": "2026-09-21T04:28:30Z",
-      "pushed_at": "2026-09-21T05:07:10Z"
-    },
-    {
-      "name": "CANopen-drive-node-CiA-402-for-the-robocar",
-      "url": "https://github.com/Masimba249/CANopen-drive-node-CiA-402-for-the-robocar",
-      "description": "An ESP32 running as a CANopen slave that drives the robocar's two motors, with a Raspberry Pi as the CANopen master. Real CAN on the wire: the ESP32's TWAI peripheral through an SN65HVD230 transceiver, an MCP2515 HAT or USB dongle on the Pi, and python-canopen as the master stack.",
-      "language": "C",
-      "topics": [],
-      "stars": 1,
-      "created_at": "2026-09-20T12:24:21Z",
-      "pushed_at": "2026-09-20T13:17:09Z"
-    },
-    {
       "name": "Firmware_Development_in-ESP32",
       "url": "https://github.com/Masimba249/Firmware_Development_in-ESP32",
       "description": "",
