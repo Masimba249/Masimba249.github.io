@@ -1,4 +1,4 @@
-name: Update project videos
+name: Update project data
 
 on:
   schedule:
@@ -9,12 +9,14 @@ on:
     paths:
       - 'index.html'
       - 'scripts/update-videos.mjs'
+      - 'scripts/update-repos.mjs'
+      - '.github/workflows/update-videos.yml'
 
 permissions:
   contents: write
 
 jobs:
-  update-videos:
+  update-data:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,10 +30,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/update-videos.mjs
 
+      - name: Generate data/repos.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-repos.mjs
+
       - name: Commit changes if any
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/videos.json
-          git diff --cached --quiet || git commit -m "chore: update project demo videos"
+          git add data/videos.json data/repos.json
+          git diff --cached --quiet || git commit -m "chore: update project videos and latest repositories"
           git push
