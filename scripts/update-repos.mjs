@@ -44,18 +44,57 @@ async function fetchAllRepos() {
   return repos;
 }
 
+// Badges and icons are not cover material.
+const NOT_A_COVER = /shields\.io|badgen\.net|badge|\/workflows\/|codecov|travis-ci|\.svg(\?|$)/i;
+
+// The first real image in the repo's README, as an absolute URL, or null.
+// Relative paths and github.com/.../blob/... links become raw.githubusercontent.com URLs.
+async function readmeCover(repo) {
+  const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${repo.name}/readme`, {
+    headers: { ...API_HEADERS, Accept: 'application/vnd.github.v3.raw' }
+  });
+  if (!res.ok) return null;
+  const readme = await res.text();
+  const rawBase = `https://raw.githubusercontent.com/${GITHUB_USER}/${repo.name}/${repo.default_branch || 'main'}/`;
+  const refs = [];
+  const re = /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)|<img[^>]+src=["']([^"']+)["']/gi;
+  let m;
+  while ((m = re.exec(readme))) refs.push(m[1] || m[2]);
+  for (const ref of refs) {
+    if (NOT_A_COVER.test(ref)) continue;
+    const blob = ref.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/(?:blob|raw)\/(.+)$/i);
+    const candidate = blob ? `https://raw.githubusercontent.com/${blob[1]}/${blob[2]}/${blob[3]}` : ref;
+    try {
+      const url = new URL(candidate, rawBase);
+      if (url.protocol === 'https:') return url.href;
+    } catch {
+      // not a usable URL; try the next image
+    }
+  }
+  return null;
+}
+
 async function main() {
   const html = fs.readFileSync('index.html', 'utf8');
   const featured = featuredRepos(html);
   const skip = new Set([`${GITHUB_USER}.github.io`, GITHUB_USER].map((n) => n.toLowerCase()));
 
-  const repos = (await fetchAllRepos())
+  const latest = (await fetchAllRepos())
     .filter((r) => !r.fork && !r.archived && !r.private)
     .filter((r) => !skip.has(r.name.toLowerCase()) && !featured.has(r.name.toLowerCase()))
     .filter((r) => !(r.topics || []).includes(HIDE_TOPIC))
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
-    .slice(0, MAX_REPOS)
-    .map((r) => ({
+    .slice(0, MAX_REPOS);
+
+  const repos = [];
+  for (const r of latest) {
+    let image = null;
+    try {
+      image = await readmeCover(r);
+    } catch (e) {
+      console.error(`${r.name}: ${e.message}`);
+    }
+    repos.push({
       name: r.name,
       url: r.html_url,
       description: r.description || '',
@@ -63,8 +102,12 @@ async function main() {
       topics: (r.topics || []).slice(0, 3),
       stars: r.stargazers_count,
       created_at: r.created_at,
-      pushed_at: r.pushed_at
-    }));
+      pushed_at: r.pushed_at,
+      // README image if there is one; the page falls back to GitHub's preview card.
+      image,
+      preview_image: `https://opengraph.githubassets.com/1/${GITHUB_USER}/${r.name}`
+    });
+  }
 
   fs.mkdirSync('data', { recursive: true });
   // No timestamp in the file, so the workflow only commits when the list really changes.

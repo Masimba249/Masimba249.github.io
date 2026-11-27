@@ -587,6 +587,18 @@
                     <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold text-hero transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-5 w-5" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
                   </div>
                 </a>
+                <a href="https://github.com/Masimba249/High-Speed-LiDAR-Object-Tracking" target="_blank" rel="noreferrer" class="reveal group relative isolate flex min-h-[380px] flex-col justify-end overflow-hidden rounded-2xl p-7 text-hero-foreground shadow-lift">
+                  <img src="images/site/proj-lidar.jpg" onerror="this.onerror=null;this.src='images/site/proj-lidar-temp.png'" alt="" aria-hidden="true" loading="lazy" width="1280" height="800" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105">
+                  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-hero via-hero/80 to-hero/10"></div>
+                  <div class="absolute inset-x-0 top-0 h-1.5 bg-tone-gradient-terracotta"></div>
+                  <div class="absolute left-7 right-7 top-6 flex items-center justify-between"><span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold shadow-card bg-tone-gradient-terracotta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical h-3.5 w-3.5" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></svg> PCB design</span><span class="rounded-md bg-hero/50 px-2 py-0.5 font-mono text-xs text-hero-foreground backdrop-blur-sm">E-07</span></div>
+                  <h3 class="text-2xl font-medium leading-snug">LiDAR race-timing controller PCB</h3>
+                  <p class="mt-3 text-sm leading-relaxed text-hero-muted">EasyEDA controller board for a falcon-race timing system: Raspberry Pi header, LiDAR, X/Y motor and Hall-sensor connectors and 12 V regulation, with Gerbers and dust-sealed 3D-printed enclosures.</p>
+                  <div class="mt-5 flex items-end justify-between gap-4">
+                    <div class="flex flex-wrap gap-1.5"><span class="rounded-full border border-hero-foreground/25 bg-hero-foreground/10 px-2.5 py-0.5 text-xs backdrop-blur-sm">PCB design</span><span class="rounded-full border border-hero-foreground/25 bg-hero-foreground/10 px-2.5 py-0.5 text-xs backdrop-blur-sm">EasyEDA</span><span class="rounded-full border border-hero-foreground/25 bg-hero-foreground/10 px-2.5 py-0.5 text-xs backdrop-blur-sm">LiDAR</span><span class="rounded-full border border-hero-foreground/25 bg-hero-foreground/10 px-2.5 py-0.5 text-xs backdrop-blur-sm">Raspberry Pi</span></div>
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold text-hero transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right h-5 w-5" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+                  </div>
+                </a>
               </div>
               <h3 class="reveal mt-16 font-display text-3xl font-medium md:text-4xl">Selected past projects</h3>
               <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -942,7 +954,24 @@
       a.href = repo.url;
       a.target = '_blank';
       a.rel = 'noreferrer';
-      a.appendChild(el('div', 'h-1.5 bg-tone-gradient-' + tone));
+      // Cover: README image, then GitHub's preview card, then just the colour bar.
+      var cover = el('div', 'relative overflow-hidden');
+      var img = el('img', 'aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105');
+      img.alt = prettyName(repo.name);
+      img.loading = 'lazy';
+      var sources = [repo.image, repo.preview_image].filter(Boolean);
+      img.onerror = function() {
+        sources.shift();
+        if (sources.length) img.src = sources[0];
+        else img.remove();
+      };
+      if (sources.length) {
+        img.src = sources[0];
+        cover.appendChild(img);
+      }
+      cover.appendChild(el('div', 'absolute inset-x-0 bottom-0 h-1.5 bg-tone-gradient-' + tone));
+      if (!sources.length) cover.className = 'relative h-1.5';
+      a.appendChild(cover);
       var body = el('div', 'p-5');
       body.appendChild(el('h4', 'font-display text-lg font-medium leading-snug text-foreground transition-colors group-hover:text-primary', prettyName(repo.name)));
       if (repo.description) body.appendChild(el('p', 'mt-1.5 text-sm text-muted-foreground', repo.description));

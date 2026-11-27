@@ -8,7 +8,9 @@
       "topics": [],
       "stars": 0,
       "created_at": "2026-11-27T08:01:39Z",
-      "pushed_at": "2026-11-27T08:15:19Z"
+      "pushed_at": "2026-11-27T08:15:19Z",
+      "image": "https://raw.githubusercontent.com/Masimba249/Simulation-of-Electromagnetic-Waves-Finite-Difference-Time-Domain-Algorithm-/main/images/flow_diagram.png",
+      "preview_image": "https://opengraph.githubassets.com/1/Masimba249/Simulation-of-Electromagnetic-Waves-Finite-Difference-Time-Domain-Algorithm-"
     },
     {
       "name": "Jacobi-Iterative-Method-for-Linear-Systems",
@@ -18,17 +20,9 @@
       "topics": [],
       "stars": 0,
       "created_at": "2026-11-27T07:47:51Z",
-      "pushed_at": "2026-11-27T08:13:12Z"
-    },
-    {
-      "name": "High-Speed-LiDAR-Object-Tracking",
-      "url": "https://github.com/Masimba249/High-Speed-LiDAR-Object-Tracking",
-      "description": "This system must detect objects (falcon) around 10cm x 10cm, in the outdoor desert environment ",
-      "language": "",
-      "topics": [],
-      "stars": 1,
-      "created_at": "2026-11-27T07:04:45Z",
-      "pushed_at": "2026-11-27T07:10:05Z"
+      "pushed_at": "2026-11-27T08:13:12Z",
+      "image": "https://raw.githubusercontent.com/Masimba249/Jacobi-Iterative-Method-for-Linear-Systems/main/figures/example1_table.png",
+      "preview_image": "https://opengraph.githubassets.com/1/Masimba249/Jacobi-Iterative-Method-for-Linear-Systems"
     },
     {
       "name": "Firmware_Development_in-ESP32",
@@ -38,7 +32,9 @@
       "topics": [],
       "stars": 0,
       "created_at": "2026-09-18T08:07:19Z",
-      "pushed_at": "2026-09-18T08:07:21Z"
+      "pushed_at": "2026-09-18T08:07:21Z",
+      "image": null,
+      "preview_image": "https://opengraph.githubassets.com/1/Masimba249/Firmware_Development_in-ESP32"
     },
     {
       "name": "Fire-Detection-using-Open-CV-and-Temp-Sensor-in-Raspberry-Pi",
@@ -48,7 +44,9 @@
       "topics": [],
       "stars": 0,
       "created_at": "2026-07-30T18:19:41Z",
-      "pushed_at": "2026-07-30T18:19:41Z"
+      "pushed_at": "2026-07-30T18:19:41Z",
+      "image": null,
+      "preview_image": "https://opengraph.githubassets.com/1/Masimba249/Fire-Detection-using-Open-CV-and-Temp-Sensor-in-Raspberry-Pi"
     },
     {
       "name": "Multimodal-Biometric-Data-Analysis",
@@ -58,7 +56,9 @@
       "topics": [],
       "stars": 1,
       "created_at": "2026-07-29T11:56:59Z",
-      "pushed_at": "2026-07-29T14:57:42Z"
+      "pushed_at": "2026-07-29T14:57:42Z",
+      "image": "https://raw.githubusercontent.com/Masimba249/Multimodal-Biometric-Data-Analysis/main/results/body_language/confusion_matrix.png",
+      "preview_image": "https://opengraph.githubassets.com/1/Masimba249/Multimodal-Biometric-Data-Analysis"
     }
   ]
 }
