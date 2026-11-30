@@ -2,7 +2,8 @@ name: Update project data
 
 on:
   schedule:
-    - cron: '0 6 * * *'
+    # Hourly, so a new repo shows up on the site within about an hour.
+    - cron: '17 * * * *'
   workflow_dispatch: {}
   push:
     branches: [main]
