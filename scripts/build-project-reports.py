@@ -50,7 +50,7 @@ def projects_from_index():
     """(repo, title, summary) for every project card on the page."""
     page = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     cards = re.findall(
-        r'<a href="https://github\.com/' + USER + r'/([^"]+)" target="_blank" rel="noreferrer" class="reveal group[^"]*">(.*?)</a>',
+        r'<a href="https://github\.com/' + USER + r'/([^"]+)" target="_blank" rel="noreferrer" class="(?:reveal )?group[^"]*">(.*?)</a>',
         page, re.S)
     out = []
     for repo, body in cards:
