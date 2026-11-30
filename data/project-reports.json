@@ -133,5 +133,23 @@
       "Includes an evo-based workflow to evaluate SLAM accuracy (APE) from recorded bags.",
       "As the README states, ATE/RPE accuracy numbers have not been benchmarked yet."
     ]
+  },
+  "SoC-Design-for-AM6442-EtherCAT-Motion-Controller": {
+    "status": "Schematics and placement complete; PCB routing in progress (DRC violations are mostly unrouted nets)",
+    "results": [
+      "3-axis 48 V servo drive and 2-port EtherCAT slave on one TI AM6442 SoC: EtherCAT in the PRU-ICSSG (no ESC ASIC), FOC on the Cortex-R5F cores, an M4F supervisor and Linux on the A53s.",
+      "Phase currents from 6 reinforced-isolated AMC1306M05 ΔΣ modulators on 3 mΩ Kelvin shunts, decimated by the PRU-ICSSG SDFM in step with the PWM.",
+      "Power stage: 18× CSD19532Q5B 100 V MOSFETs with 9× UCC21520 isolated gate drivers; pre-charge, brake chopper and a hardware over-voltage trip.",
+      "2-channel hardware Safe Torque Off that removes gate-driver power, with ISO1212 status read-back; split GND/PGND planes crossed only by isolators.",
+      "Altium Designer 25: 20 hierarchical sheets, ~928 parts, 8-layer 250 × 200 mm PCB with 0.8 mm-pitch BGA and point-to-point DDR4; placement, rules and plane splits scripted in DelphiScript."
+    ]
+  },
+  "FOC-Robot-Joint-Servo-Drive": {
+    "status": "Early stage: the repository currently holds the project description; firmware and hardware are not yet published",
+    "results": [
+      "Target: a compact single-axis servo controller for a robot joint.",
+      "Field-oriented control of a BLDC/PMSM motor at 20 kHz on an STM32G4, with speed and position loops closed on a magnetic encoder.",
+      "Commanded over CAN-FD using the CANopen CiA 402 drive profile, with an EtherCAT variant as the upgrade path."
+    ]
   }
 }
