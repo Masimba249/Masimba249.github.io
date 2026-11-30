@@ -1,0 +1,137 @@
+{
+  "_comment": "Key results shown at the top of each project PDF. Every point is taken from that project's README. Edit here, then run: python scripts/build-project-reports.py",
+  "Camera-based-ground-truth-as-a-test-oracle-for-motion-control": {
+    "status": "Simulation results; real-rig accuracy estimated from calibration limits",
+    "results": [
+      "Static accuracy against known positions: 0.036 cm RMS (0.071 cm max); 0.056 cm RMS and 0.31° heading while the robot is moving.",
+      "Expected accuracy on a real rig: 0.3–0.5 cm, limited by extrinsic camera calibration.",
+      "The sequential probability ratio test (SPRT) needs 40–49% fewer runs than a fixed-sample test at matched error rates for most effect sizes (18% at the largest).",
+      "Release gate: the golden build is accepted (19/19 gates pass) and all five injected regressions — including wheel radius +3%, wheel imbalance 2%, track width +3% and PID ki ×0.3 — are rejected."
+    ]
+  },
+  "Rare-event-safety-validation-with-a-learned-digital-twin": {
+    "status": "Committed run (configs/default.yaml, seed 20260922) against a simulated hardware oracle",
+    "results": [
+      "Hardware-oracle failure probability of the obstacle stop: 2.06e-04 (95% CI 1.90e-04 – 2.23e-04) over 3,000,000 episodes.",
+      "Importance sampling reduces variance 480×: a 10% relative error takes 1,577 episodes instead of 757,012 by naive Monte Carlo.",
+      "35% of the twin's predicted failures reproduced on hardware (60 replayed, 95% CI 23–48%) against 0% in the nominal control group.",
+      "Model uncertainty dwarfs sampling uncertainty; after the hardware loop the ensemble's band (1.16e-04 – 7.99e-04) contains the hardware value.",
+      "Predictions that hardware refuted carried 24% more epistemic uncertainty than confirmed ones — the twin knows where it is unsure."
+    ]
+  },
+  "Reinforcement-Learning-in-Swarm-of-Drones-in-Isaac-SIM": {
+    "status": "Verified live on PX4 v1.17-alpha SITL + Gazebo Harmonic + ROS 2 Humble (single drone); multi-drone runs limited by the test machine",
+    "results": [
+      "Graph convolutional swarm policy trained with multi-agent PPO for path planning under wind, deployed as a ROS 2 coordinator streaming offboard setpoints over Micro XRCE-DDS.",
+      "Single drone confirmed end-to-end: it armed, entered OFFBOARD and climbed toward the take-off altitude under GCNN velocity commands with the windy world's wind active.",
+      "Found and fixed four PX4 integration issues in code: versioned uORB topics, NAV_DLL_ACT blocking arming without a GCS, target_system = instance + 1, and timer-based arming retries.",
+      "Two simultaneous SITL instances were flaky on the resource-constrained, no-GPU test machine (sensor timeouts inside PX4); documented as a known limitation."
+    ]
+  },
+  "Human-Aware-Uncertainty-Robust-MAPF-for-UGV-Fleets": {
+    "status": "Grid-level simulator results; Gazebo runs scripted but not yet executed",
+    "results": [
+      "No deadlocks or collisions under injected stalls: CBS+ADG succeeded in 10/10 episodes with no contact, against 3/10 (contact in 7/10) for the iterative-MAPF baseline.",
+      "In a warehouse with 10–20 humans, encounters closer than 0.5 m fell by 31–38% against the same system without prediction, for a 1–16% longer makespan.",
+      "Focal search (w = 1.1) solves all 20 dense five-robot instances in ≤ 50 ms, within 1.3% of the best objective, where optimal CBS timed out on 13.",
+      "Blending tracking-based forecasts into a learnt static prior gave the best human-motion forecasts at all horizons; 169 automated tests cover the solver and safety logic."
+    ]
+  },
+  "CANopen-drive-node-CiA-402-for-the-robocar": {
+    "status": "Firmware on ESP32 with real CAN; full host test suite and simulator",
+    "results": [
+      "CANopen (CiA 301) stack written from scratch in C: object dictionary, SDO with expedited, segmented and block transfer, PDO mapping with event timers, NMT, heartbeat, SYNC and EMCY.",
+      "CiA 402 drive profile on two axes: full state machine, Profile Velocity mode with a ramp generator, PI velocity loops, and stall, over-current and under-voltage protection.",
+      "Firmware update over CAN by SDO block download into the spare OTA slot, with CRC-32 verification and automatic rollback.",
+      "215 host-test assertions under AddressSanitizer and UBSan; a hand-written EDS checked against the firmware's object dictionary; runs at 500 kbit/s with 10 ms TPDO event timers."
+    ]
+  },
+  "Stereo-vision-obstacle-avoidance-with-a-deterministic-control-link": {
+    "status": "Measured on the bench and in the link-cut test",
+    "results": [
+      "Raspberry Pi stereo vision (StereoSGBM) sends a steering setpoint at 10 Hz over CANopen at 500 kbit/s to a 1 kHz PI motor loop on the ESP32.",
+      "Link-cut test: the node entered DEGRADED 150 ms after the Pi link was cut and the wheels reached zero 652 ms after the cut.",
+      "Vision latency at 640×360: SGBM ~13.6 ms p50; the full capture-to-echo path ~26 ms p50 / ~35 ms p99.",
+      "Telemetry goes north over MQTT/Sparkplug B or OPC UA, separating the OT control layer from the IT layer."
+    ]
+  },
+  "Complementary-Pulse-Generator-Timer-System": {
+    "status": "Built on hardware; circuit simulated in Proteus; demo videos in the repository",
+    "results": [
+      "PIC18F46Q84 firmware generating two complementary pulses with on and off times adjustable from 100 µs to 9999 s at 1 µs resolution.",
+      "Adjustable timer over the same range that starts with the pulses and switches them off automatically when it expires.",
+      "21-switch keypad matrix for input, a 128×64 graphic LCD showing the entered values in µs/ms/s, and a status LED for pulse activity.",
+      "Developed in MPLAB and programmed with a PICkit 3."
+    ]
+  },
+  "AXI-Protocol-Implementation-on-FPGA-and-VHL": {
+    "status": "Verified end-to-end in Icarus Verilog against a MATLAB golden model",
+    "results": [
+      "89/89 AXI4-Lite transactions and 105/105 AXI4-Stream beats pass against the bit-accurate MATLAB golden model.",
+      "AXI4-Lite 1-master / 3-slave interconnect (register file, memory, GPIO) with static address decoding and DECERR/SLVERR handling, tested with directed and randomised transactions.",
+      "AXI4-Stream synchronous FIFO with full TVALID/TREADY/TDATA/TLAST handshaking.",
+      "Digital buck-converter controller (dead-time PWM, fixed-point PI, soft-start, fault protection) exposed as an AXI4-Lite slave and verified closed-loop against a switching model."
+    ]
+  },
+  "High-Power-Inverter-Schematic-Design": {
+    "status": "Design reference (schematics, controller PCB and BOM); not a certified product",
+    "results": [
+      "10,000 W continuous (15,000 W surge for 5 s), 12 V DC → 120 V AC 60 Hz pure sine wave, crystal-locked to ±0.05%.",
+      "Two-stage topology: four parallel 2.5 kW push-pull DC-DC converters (12 V → 200 V DC) feeding an IGBT full bridge with unipolar SPWM and an LC filter.",
+      "Design targets: THD < 3% on linear loads and an estimated peak efficiency of about 89%.",
+      "Protection: I²t overload, hardware short-circuit latch (< 2 µs) with DESAT, NTC and bimetal over-temperature, battery and DC-bus voltage limits, fuses and an output breaker.",
+      "Altium controller and gate-drive PCB built around an ATmega8, with a full bill of materials."
+    ]
+  },
+  "AI-Enabled-NICU-Monitor-Design": {
+    "status": "Schematic, PCB layout and enclosure design",
+    "results": [
+      "Altium schematics and PCB layout for a battery-powered health monitor, with 2D/3D enclosure files.",
+      "Sensing: SpO₂ probe interface (MAX30102-based), DS18B20 one-wire temperature and INA219 current/voltage monitoring through a 0.1 Ω shunt.",
+      "Power: TP4056 Li-ion charger with protection and charge-status LEDs, MicroUSB 5 V input and filtered 3.3 V / 5 V rails.",
+      "Alerts and I/O: transistor-driven piezo buzzer, status LEDs, fan connector and an ADM207 RS-232 transceiver for external equipment."
+    ]
+  },
+  "High-Speed-LiDAR-Object-Tracking": {
+    "status": "PCB design with fabrication files and enclosures",
+    "results": [
+      "EasyEDA controller board with a Raspberry Pi header, LiDAR, MOTX/MOTY motor and Hall-sensor connectors and 12 V regulation; complete Gerber set ready for fabrication.",
+      "Two 3D-printable enclosures (standard and dust-sealed for desert conditions) and a STEP assembly of the mounted LiDAR.",
+      "Sizing check: at 100 Hz and 0.32° resolution, adjacent beams are about 11 cm apart at 20 m — matched to the 10 cm × 10 cm target.",
+      "Start/finish architecture with a transmitter at the finish line and a receiver at the start, sharing one time reference over the 400 m course."
+    ]
+  },
+  "AI-Powered-Predictive-Sensor-Node": {
+    "status": "Pure-embedded implementation on the target hardware",
+    "results": [
+      "Hand-written multilayer perceptron running on-device on an STM32F103 \"Blue Pill\" (Cortex-M3, 20 KB RAM, 64 KB flash, no FPU).",
+      "Reads vibration from an MPU9250/6500 IMU over I²C, extracts features and flags early motor or bearing faults with an LED alert.",
+      "Optional USART telemetry stream for data collection; no cloud, gateway or companion computer required."
+    ]
+  },
+  "Multirobot-Adaptive-Control-with-Reinforcement-Learning": {
+    "status": "Simulation benchmark (v0.1-sim) and multirobot pipeline in MATLAB",
+    "results": [
+      "Coordinated control of a KUKA KR10 and two RoArm-M2-S arms using deep reinforcement learning for pick-and-place, spray painting and collision avoidance, with Siemens PLC integration.",
+      "Closed-loop portioning cell (target 150 g ± 5 g): open loop averaged −26.5 g error with 13% of portions in tolerance.",
+      "Weight feedback with fill-level adaptation cut the mean error to −0.4 g with 99% of portions within ±5 g, at a 10.3 s mean cycle."
+    ]
+  },
+  "Hybrid-EKF-DQN-Model-for-Real-time-Stabilization": {
+    "status": "MATLAB simulation; accepted at IEEE IECON 2026",
+    "results": [
+      "Position RMSE of 1.2 m for the hybrid EKF-DQN against 1.5 m for a traditional PID, with a faster 2 s rise time (PID: 5 s).",
+      "Trade-off: the PID showed less overshoot (40% vs 50%) and faster settling (7 s vs 10 s) in this configuration.",
+      "Across wind cases up to 50 m/s, training improved RMSE from 2.4 m to 1.2 m; at 20 m/s wind RMSE stabilised around 0.5 m once trained.",
+      "Extended to a two-drone configuration for the swarm-oriented case."
+    ]
+  },
+  "SLAM-Navigation-in-ROS2-navigation": {
+    "status": "Simulation stack; trajectory-accuracy benchmarks not yet run",
+    "results": [
+      "Autonomous mobile robot on ROS 2 Humble with SLAM Toolbox mapping, the Nav2 MPPI controller and Gazebo simulation.",
+      "Includes an evo-based workflow to evaluate SLAM accuracy (APE) from recorded bags.",
+      "As the README states, ATE/RPE accuracy numbers have not been benchmarked yet."
+    ]
+  }
+}
