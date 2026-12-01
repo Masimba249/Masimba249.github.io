@@ -8,14 +8,20 @@ The HTML is printed to PDF with a headless Chromium browser (Edge or Chrome).
 Usage (from the site folder):
     python scripts/build-project-reports.py            # all projects
     python scripts/build-project-reports.py Repo-Name  # just one
+    python scripts/build-project-reports.py --changed  # only what changed
 
-Output: reports/<Repo-Name>.pdf
+Output: reports/<Repo-Name>.pdf, plus reports/manifest.json, which records what
+each PDF was built from: the project repo's latest commit, the card text, the
+key results and this script. --changed rebuilds only the PDFs whose inputs
+differ, which is how the GitHub workflow keeps every PDF current.
 Set GITHUB_TOKEN to avoid the 60-requests-per-hour limit on the Markdown API.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -64,6 +70,22 @@ def projects_from_index():
             "tags": [html.unescape(t) for t in tags],
         })
     return out
+
+
+def head_commit(repo):
+    """Latest commit on the repo's default branch, or "" if it can't be read."""
+    try:
+        out = subprocess.run(["git", "ls-remote", f"https://github.com/{USER}/{repo}", "HEAD"],
+                             capture_output=True, text=True, timeout=60).stdout
+        return out.split()[0] if out.strip() else ""
+    except Exception:
+        return ""
+
+
+def fingerprint(project, notes, commit):
+    script = open(os.path.abspath(__file__), "rb").read()
+    data = json.dumps([project, notes, commit, hashlib.sha256(script).hexdigest()], sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
 def fetch_readme(repo):
@@ -191,21 +213,29 @@ def find_browser():
 
 def print_pdf(browser, html_path, pdf_path):
     profile = tempfile.mkdtemp(prefix="pdfprofile-")
+    extra = [] if os.name == "nt" else ["--no-sandbox"]  # GitHub's Linux runners
     try:
         subprocess.run([
-            browser, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+            browser, "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check", *extra,
             f"--user-data-dir={profile}", "--no-pdf-header-footer", "--print-to-pdf-no-header",
             "--virtual-time-budget=20000", "--run-all-compositor-stages-before-draw",
-            f"--print-to-pdf={pdf_path}", "file:///" + html_path.replace("\\", "/"),
+            f"--print-to-pdf={pdf_path}", pathlib.Path(html_path).as_uri(),
         ], check=True, capture_output=True, timeout=180)
     finally:
         shutil.rmtree(profile, ignore_errors=True)
 
 
 def main():
-    only = set(sys.argv[1:])
+    args = sys.argv[1:]
+    changed_only = "--changed" in args
+    only = {a for a in args if not a.startswith("--")}
     notes_all = json.load(open(os.path.join(ROOT, "data", "project-reports.json"), encoding="utf-8"))
-    browser = find_browser()
+    manifest_path = os.path.join(OUT_DIR, "manifest.json")
+    try:
+        manifest = json.load(open(manifest_path, encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = {}
+    browser = None
     os.makedirs(OUT_DIR, exist_ok=True)
     work = tempfile.mkdtemp(prefix="reports-")
     built = 0
@@ -213,16 +243,27 @@ def main():
         repo = project["repo"]
         if only and repo not in only:
             continue
+        notes = notes_all.get(repo, {})
+        commit = head_commit(repo)
+        fp = fingerprint(project, notes, commit)
+        pdf_path = os.path.join(OUT_DIR, repo + ".pdf")
+        if changed_only and commit and manifest.get(repo) == fp and os.path.exists(pdf_path):
+            continue
+        browser = browser or find_browser()
         branch, readme = fetch_readme(repo)
         readme = re.sub(r"<!--.*?-->", "", readme, flags=re.S)
         body = fix_urls(render_markdown(readme, repo), repo, branch) if readme.strip() else "<p>No README in the repository yet.</p>"
-        page = build_html(project, notes_all.get(repo, {}), body)
+        page = build_html(project, notes, body)
         html_path = os.path.join(work, repo + ".html")
         open(html_path, "w", encoding="utf-8").write(page)
-        pdf_path = os.path.join(OUT_DIR, repo + ".pdf")
         print_pdf(browser, html_path, pdf_path)
         print(f"{repo}: {os.path.getsize(pdf_path) // 1024} KB")
         built += 1
+        if commit:
+            manifest[repo] = fp
+            with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
+                json.dump(manifest, f, indent=2, sort_keys=True)
+                f.write("\n")
     shutil.rmtree(work, ignore_errors=True)
     print(f"Built {built} report(s) in reports/.")
 

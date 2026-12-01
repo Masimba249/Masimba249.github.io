@@ -145,11 +145,13 @@
     ]
   },
   "FOC-Robot-Joint-Servo-Drive": {
-    "status": "Early stage: the repository currently holds the project description; firmware and hardware are not yet published",
+    "status": "Firmware verified in model-in-the-loop simulation (firmware C code against a PMSM model); STM32G474 drivers compile-checked; hardware bring-up and the KiCad board still to come",
     "results": [
-      "Target: a compact single-axis servo controller for a robot joint.",
-      "Field-oriented control of a BLDC/PMSM motor at 20 kHz on an STM32G4, with speed and position loops closed on a magnetic encoder.",
-      "Commanded over CAN-FD using the CANopen CiA 402 drive profile, with an EtherCAT variant as the upgrade path."
+      "Current-loop bandwidth 1687 Hz against a ≥ 1500 Hz target, with the 20 kHz FOC kernel running the firmware's own C code against a PMSM model.",
+      "Speed step to 50 rad/s: 3.9% overshoot, settled within 2% in 10 ms; recovers to 50 rad/s after a 0.3 Nm load step.",
+      "Profile position move of 2 revolutions: 0 increments final error, 2 increments overshoot (target ≤ 20); CSP tracking of a 1 Hz ±180° sine within 5 increments (0.11°).",
+      "Commissioning identifies an unknown motor: Rs within 0.1%, Ls within 0.5%, pole pairs and encoder direction correct, offset error 0.18°.",
+      "Faults: the bridge switches off in the same 50 µs ISR on over-current and on the third bad encoder frame (150 µs); 68 host unit tests, CANopen CiA 301/402 with an EDS, and a 32 KB A/B CAN bootloader with CRC-32 and rollback."
     ]
   }
 }

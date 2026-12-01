@@ -1,0 +1,29 @@
+# Optional: copy this file into a project repo as .github/workflows/notify-portfolio.yml
+# so every push there refreshes that project's PDF on the portfolio within a few
+# minutes, instead of waiting for the hourly run.
+#
+# One-time setup:
+#   1. Create a fine-grained personal access token (GitHub → Settings → Developer
+#      settings → Fine-grained tokens) with access to the repository
+#      Masimba249/Masimba249.github.io only, permission "Contents: Read and write".
+#   2. In the project repo: Settings → Secrets and variables → Actions →
+#      New repository secret, named PORTFOLIO_TOKEN, holding that token.
+name: Notify portfolio
+
+on:
+  push:
+    branches: [main, master]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the portfolio to rebuild changed project PDFs
+        env:
+          TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
+        run: |
+          curl -sSf -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/Masimba249/Masimba249.github.io/dispatches \
+            -d '{"event_type":"project-updated"}'

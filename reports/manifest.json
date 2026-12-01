@@ -1,0 +1,19 @@
+{
+  "AI-Enabled-NICU-Monitor-Design": "d40ffa0e72d8add231cba44b733aaebcc8a51f35e254ad6cacc2b560b0986429",
+  "AI-Powered-Predictive-Sensor-Node": "9d1c7b59d03c4a5b55de9f825e7283ddb5b71854b2d00653f4e9f7c464c6fd1c",
+  "AXI-Protocol-Implementation-on-FPGA-and-VHL": "5edb401fc3f8920be4bf49e671adc74537f9267e0fc3ecde55fdfeceaba0cf8f",
+  "CANopen-drive-node-CiA-402-for-the-robocar": "95e10e06ae57b4af32b2b077c4f8c93c744057a713c71adadccaf4574d38669c",
+  "Camera-based-ground-truth-as-a-test-oracle-for-motion-control": "bfbefd3042fc0e7a75d1eb0ffd33e65ab1ac25416689b3251ffc9811d7dca1b0",
+  "Complementary-Pulse-Generator-Timer-System": "e05d2743ad60694195b038415b1d0c28d6b5ff744677aca6a5a76c1016a39e1a",
+  "FOC-Robot-Joint-Servo-Drive": "1bd50074abd52a9d536a8cb54c023098d3b18fc0c6477a02f05a3b7d69da8094",
+  "High-Power-Inverter-Schematic-Design": "e458e8260cde780a9d85efe434ef068d77f6c69a0d493bdd10da839f77d73faa",
+  "High-Speed-LiDAR-Object-Tracking": "fbda0fe663aa949bd1e9a007f931ee14bd4d725b0e734f7ca652900fc40c77e0",
+  "Human-Aware-Uncertainty-Robust-MAPF-for-UGV-Fleets": "dfd4b6930fc3889ca167deaef819b6ee2896bcfb6b78cac158b5bfd0646b39c6",
+  "Hybrid-EKF-DQN-Model-for-Real-time-Stabilization": "3d31af365786a0189ccbfcf9f1b5b30919166cb27635a52a4c50d77fca3c0f2e",
+  "Multirobot-Adaptive-Control-with-Reinforcement-Learning": "ebd3b37a9889d5724c73a5093cf1d455023ec7d7c0953eaa9c69043b6cfac8e1",
+  "Rare-event-safety-validation-with-a-learned-digital-twin": "532494cc2eea3b9a6d88197bae31b66598114483209643d1954968c1754f2e00",
+  "Reinforcement-Learning-in-Swarm-of-Drones-in-Isaac-SIM": "2dd17ac2a6b670793927373b5c2fb968a7341a3a624327390de12a6d33794421",
+  "SLAM-Navigation-in-ROS2-navigation": "3ea2f5fbdf34e9e1b0ec1f20c4a5557f5dcd7dc84c322a93edf8307707bdcd1c",
+  "SoC-Design-for-AM6442-EtherCAT-Motion-Controller": "233db5d0d83c0904e1646c56b3902b03d2427f6228df35edea3901ce333ee972",
+  "Stereo-vision-obstacle-avoidance-with-a-deterministic-control-link": "2da944658b0f734ce6f78af3a06460ce2ee19514f718c043134fedf8d8b4c4b7"
+}

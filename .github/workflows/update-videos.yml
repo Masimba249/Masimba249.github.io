@@ -2,19 +2,29 @@ name: Update project data
 
 on:
   schedule:
-    # Hourly, so a new repo shows up on the site within about an hour.
+    # Hourly, so new repos and project changes reach the site within about an hour.
     - cron: '17 * * * *'
   workflow_dispatch: {}
+  # Lets a project repo ask for an immediate refresh (see scripts/notify-portfolio.yml).
+  repository_dispatch:
+    types: [project-updated]
   push:
     branches: [main]
     paths:
       - 'index.html'
+      - 'data/project-reports.json'
       - 'scripts/update-videos.mjs'
       - 'scripts/update-repos.mjs'
+      - 'scripts/build-project-reports.py'
       - '.github/workflows/update-videos.yml'
 
 permissions:
   contents: write
+
+# One run at a time, so two runs never race to push.
+concurrency:
+  group: update-project-data
+  cancel-in-progress: false
 
 jobs:
   update-data:
@@ -36,10 +46,17 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/update-repos.mjs
 
+      # Rebuilds only the PDFs whose project repo, card text or key results changed.
+      - name: Rebuild changed project PDFs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/build-project-reports.py --changed
+
       - name: Commit changes if any
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/videos.json data/repos.json
-          git diff --cached --quiet || git commit -m "chore: update project videos and latest repositories"
+          git add data/videos.json data/repos.json reports/
+          git diff --cached --quiet || git commit -m "chore: update project data and PDF reports"
+          git pull --rebase origin main
           git push
