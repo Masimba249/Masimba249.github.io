@@ -16,6 +16,7 @@ on:
       - 'scripts/update-videos.mjs'
       - 'scripts/update-repos.mjs'
       - 'scripts/build-project-reports.py'
+      - 'scripts/portfolio_pdf.py'
       - '.github/workflows/update-videos.yml'
 
 permissions:
@@ -46,8 +47,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/update-repos.mjs
 
-      # Rebuilds only the PDFs whose project repo, card text or key results changed.
-      - name: Rebuild changed project PDFs
+      # Rebuilds only the PDFs whose project repo, card text or key results changed,
+      # and the full portfolio PDF when anything it shows changed.
+      - name: Rebuild changed project and portfolio PDFs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/build-project-reports.py --changed

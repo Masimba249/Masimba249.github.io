@@ -9,11 +9,16 @@ Usage (from the site folder):
     python scripts/build-project-reports.py            # all projects
     python scripts/build-project-reports.py Repo-Name  # just one
     python scripts/build-project-reports.py --changed  # only what changed
+    python scripts/build-project-reports.py --portfolio-only  # just the full portfolio PDF
 
 Output: reports/<Repo-Name>.pdf, plus reports/manifest.json, which records what
 each PDF was built from: the project repo's latest commit, the card text, the
 key results and this script. --changed rebuilds only the PDFs whose inputs
 differ, which is how the GitHub workflow keeps every PDF current.
+
+It also builds reports/Collins_Masimba_Portfolio.pdf, the whole portfolio in one
+file (see scripts/portfolio_pdf.py), whenever the page, the key results, any
+project repo or these scripts change.
 Set GITHUB_TOKEN to avoid the 60-requests-per-hour limit on the Markdown API.
 """
 import datetime
@@ -80,6 +85,18 @@ def head_commit(repo):
         return out.split()[0] if out.strip() else ""
     except Exception:
         return ""
+
+
+def repo_files(repo, branch):
+    """Every file path in the repo, from the GitHub API ([] if it can't be read)."""
+    headers = {"Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    try:
+        tree = json.loads(http(f"https://api.github.com/repos/{USER}/{repo}/git/trees/{branch}?recursive=1", headers=headers))
+        return [t["path"] for t in tree.get("tree", []) if t.get("type") == "blob"]
+    except Exception:
+        return []
 
 
 def fingerprint(project, notes, commit):
@@ -235,16 +252,25 @@ def main():
         manifest = json.load(open(manifest_path, encoding="utf-8"))
     except (OSError, ValueError):
         manifest = {}
+    def save_manifest():
+        with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(manifest, f, indent=2, sort_keys=True)
+            f.write("\n")
+
+    portfolio_only = "--portfolio-only" in args
     browser = None
     os.makedirs(OUT_DIR, exist_ok=True)
     work = tempfile.mkdtemp(prefix="reports-")
     built = 0
+    commits = {}
     for project in projects_from_index():
         repo = project["repo"]
         if only and repo not in only:
             continue
         notes = notes_all.get(repo, {})
-        commit = head_commit(repo)
+        commit = commits[repo] = head_commit(repo)
+        if portfolio_only:
+            continue
         fp = fingerprint(project, notes, commit)
         pdf_path = os.path.join(OUT_DIR, repo + ".pdf")
         if changed_only and commit and manifest.get(repo) == fp and os.path.exists(pdf_path):
@@ -261,11 +287,48 @@ def main():
         built += 1
         if commit:
             manifest[repo] = fp
-            with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
-                json.dump(manifest, f, indent=2, sort_keys=True)
-                f.write("\n")
+            save_manifest()
+    print(f"Built {built} project report(s) in reports/.")
+    if not only:
+        build_portfolio(changed_only, commits, notes_all, manifest, save_manifest, work, browser)
     shutil.rmtree(work, ignore_errors=True)
-    print(f"Built {built} report(s) in reports/.")
+
+
+def build_portfolio(changed_only, commits, notes_all, manifest, save_manifest, work, browser):
+    """reports/Collins_Masimba_Portfolio.pdf, rebuilt only when one of its inputs changed."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import portfolio_pdf
+
+    def file_hash(*parts):
+        return hashlib.sha256(open(os.path.join(ROOT, *parts), "rb").read()).hexdigest()
+    key = "__portfolio__"
+    fp = hashlib.sha256(json.dumps([
+        file_hash("index.html"), file_hash("data", "project-reports.json"),
+        file_hash("scripts", "build-project-reports.py"), file_hash("scripts", "portfolio_pdf.py"),
+        sorted(commits.items()),
+    ]).encode()).hexdigest()
+    pdf_path = os.path.join(OUT_DIR, portfolio_pdf.PORTFOLIO_PDF)
+    if changed_only and all(commits.values()) and manifest.get(key) == fp and os.path.exists(pdf_path):
+        print("Portfolio PDF is up to date.")
+        return
+    site = portfolio_pdf.read_site(ROOT)
+    figures = {}
+    for group in site["project_groups"]:
+        for card in group["cards"]:
+            branch, readme = fetch_readme(card["repo"])
+            readme = re.sub(r"<!--.*?-->", "", readme, flags=re.S)
+            figs = portfolio_pdf.readme_figures(readme, card["repo"], branch, USER)
+            if len(figs) < 2:
+                figs = portfolio_pdf.repo_figures(repo_files(card["repo"], branch), card["repo"], branch, USER, figs)
+            figures[card["repo"]] = figs
+    page = portfolio_pdf.build_portfolio_html(site, notes_all, figures, SITE, datetime.date.today().strftime("%d %B %Y"))
+    html_path = os.path.join(work, "portfolio.html")
+    open(html_path, "w", encoding="utf-8").write(page)
+    print_pdf(browser or find_browser(), html_path, pdf_path)
+    print(f"{portfolio_pdf.PORTFOLIO_PDF}: {os.path.getsize(pdf_path) // 1024} KB")
+    if all(commits.values()):
+        manifest[key] = fp
+        save_manifest()
 
 
 if __name__ == "__main__":
