@@ -156,7 +156,7 @@ def fix_urls(body, repo, branch):
 
 CSS = """
 @page { size: A4; margin: 16mm 15mm 18mm; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: #1c2333; font-size: 10.5pt; line-height: 1.55; margin: 0; }
 .cover { border-radius: 10px; overflow: hidden; border: 1px solid #d8dde8; margin-bottom: 18px; }
 .band { background: #0f1c3a; color: #fff; padding: 22px 24px 18px; border-bottom: 5px solid #e8a33d; }
@@ -228,7 +228,7 @@ def find_browser():
     sys.exit("No Edge or Chrome found to print the PDFs.")
 
 
-def print_pdf(browser, html_path, pdf_path):
+def print_pdf(browser, html_path, pdf_path, timeout=180):
     profile = tempfile.mkdtemp(prefix="pdfprofile-")
     extra = [] if os.name == "nt" else ["--no-sandbox"]  # GitHub's Linux runners
     try:
@@ -237,7 +237,7 @@ def print_pdf(browser, html_path, pdf_path):
             f"--user-data-dir={profile}", "--no-pdf-header-footer", "--print-to-pdf-no-header",
             "--virtual-time-budget=20000", "--run-all-compositor-stages-before-draw",
             f"--print-to-pdf={pdf_path}", pathlib.Path(html_path).as_uri(),
-        ], check=True, capture_output=True, timeout=180)
+        ], check=True, capture_output=True, timeout=timeout)
     finally:
         shutil.rmtree(profile, ignore_errors=True)
 
@@ -324,7 +324,7 @@ def build_portfolio(changed_only, commits, notes_all, manifest, save_manifest, w
     page = portfolio_pdf.build_portfolio_html(site, notes_all, figures, SITE, datetime.date.today().strftime("%d %B %Y"))
     html_path = os.path.join(work, "portfolio.html")
     open(html_path, "w", encoding="utf-8").write(page)
-    print_pdf(browser or find_browser(), html_path, pdf_path)
+    print_pdf(browser or find_browser(), html_path, pdf_path, timeout=420)
     print(f"{portfolio_pdf.PORTFOLIO_PDF}: {os.path.getsize(pdf_path) // 1024} KB")
     if all(commits.values()):
         manifest[key] = fp

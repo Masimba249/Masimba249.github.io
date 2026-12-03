@@ -142,7 +142,7 @@ def read_site(root):
     site["footer_line"] = " · ".join(s.text() for s in footer.find_all(lambda n: n.tag == "span" and n.parent.tag == "div") if s.text())
 
     about = section("about")
-    site["about"] = [p.inner() for p in about.find_all(lambda n: n.tag == "p" and len(n.text()) > 180)]
+    site["about"] = [p.inner() for p in about.find_all(lambda n: n.tag == "p" and len(n.text()) > 180 and not n.text().startswith("Thesis"))]
     edu_h = about.find(lambda n: n.tag == "h3" and "B.Sc" in n.text())
     site["education"] = edu_h.text() if edu_h else ""
     site["education_where"] = edu_h.parent.find_all(lambda n: n.tag == "p")[-1].text() if edu_h else ""
@@ -248,7 +248,8 @@ def n_children_tags(node):
 
 # ---------------------------------------------------------------- README figures
 
-BADGE = re.compile(r"shields\.io|badgen\.net|badge|/workflows/|codecov|travis-ci|\.svg(\?|$)|logo|icon", re.I)
+# Animated GIFs (demo clips) print as one frame and stall the headless browser, so they are left out.
+BADGE = re.compile(r"shields\.io|badgen\.net|badge|/workflows/|codecov|travis-ci|\.svg(\?|$)|\.gif(\?|$)|logo|icon", re.I)
 RESULTY = re.compile(r"result|plot|figure|fig|sim|test|chart|step|error|graph|response|track|benchmark|demo|output|measure|bench|photo|board|pcb|render|3d", re.I)
 
 
@@ -283,7 +284,7 @@ def repo_figures(paths, repo, branch, user, have):
     """Result images stored in the repo but not shown in its README, to top up `have`."""
     raw = f"https://raw.githubusercontent.com/{user}/{repo}/{branch}/"
     seen = {u for u, _ in have}
-    picks = [p for p in paths if re.search(r"\.(png|jpe?g|gif|webp)$", p, re.I) and not NOT_A_FIGURE.search(p)]
+    picks = [p for p in paths if re.search(r"\.(png|jpe?g|webp)$", p, re.I) and not NOT_A_FIGURE.search(p)]
     picks.sort(key=lambda p: (not RESULTY.search(p), p.count("/"), p))
     out = list(have)
     for p in picks:
@@ -300,7 +301,7 @@ def repo_figures(paths, repo, branch, user, have):
 CSS = """
 @page { size: A4; margin: 15mm 14mm 16mm; }
 @page :first { margin: 0; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: #1c2333; font-size: 9.8pt; line-height: 1.5; margin: 0; }
 a { color: #24407a; text-decoration: none; }
 h1, h2, h3, h4 { margin: 0; font-weight: 500; }
@@ -366,7 +367,8 @@ code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f1f3f6; 
 .p-head .badge { font-size: 7.5pt; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; padding: .3mm 2.2mm; margin-left: 2mm; }
 .p-head h4 { font-family: Georgia, serif; font-size: 14pt; margin: 1.5mm 0 1.5mm; }
 .p-head p { margin: 0; font-size: 8.8pt; color: #c9d1e4; }
-.p-head img { width: 50mm; height: 100%; min-height: 36mm; object-fit: cover; display: block; }
+.p-head .ph { position: relative; min-height: 36mm; }
+.p-head .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .p-body { padding: 3.5mm 5mm 4mm; }
 .tags span { display: inline-block; font-size: 7.5pt; border: 1px solid #c9d3e6; color: #24407a; background: #eef2fa; border-radius: 99px; padding: 0 2.4mm; margin: 0 1.2mm 1.2mm 0; }
 .status { font-size: 8.3pt; color: #5b6475; margin: 1mm 0 2mm; }
@@ -450,7 +452,7 @@ def build_portfolio_html(site, notes_all, figures, site_url, today):
             figs = figures.get(c["repo"], [])
             fig_html = "".join(f'<figure><img src="{e(u)}" alt=""><figcaption>{e(cap)}</figcaption></figure>' for u, cap in figs)
             badge = f'<span class="badge">{e(c["badge"])}</span>' if c["badge"] else ""
-            cover = f'<img src="{e(c["cover"])}" alt="">' if c["cover"] else ""
+            cover = f'<div class="ph"><img src="{e(c["cover"])}" alt=""></div>' if c["cover"] else ""
             blocks.append(f'''<div class="project">
   <div class="p-head" style="{'' if cover else 'grid-template-columns:1fr'}"><div class="t"><span class="code">{e(c["code"])}</span>{badge}<h4>{e(c["title"])}</h4><p>{e(c["summary"])}</p></div>{cover}</div>
   <div class="p-body">
