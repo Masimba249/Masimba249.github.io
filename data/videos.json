@@ -9,12 +9,6 @@
     }
   },
   {
-    "repo": "AI-Powered-Predictive-Sensor-Node",
-    "url": "https://github.com/Masimba249/AI-Powered-Predictive-Sensor-Node",
-    "displayName": "AI-Powered Predictive Sensor Node",
-    "video": null
-  },
-  {
     "repo": "SLAM-Navigation-in-ROS2-navigation",
     "url": "https://github.com/Masimba249/SLAM-Navigation-in-ROS2-navigation",
     "displayName": "SLAM Navigation in ROS2",
@@ -24,18 +18,6 @@
     }
   },
   {
-    "repo": "Hybrid-EKF-DQN-Model-for-Real-time-Stabilization",
-    "url": "https://github.com/Masimba249/Hybrid-EKF-DQN-Model-for-Real-time-Stabilization",
-    "displayName": "Hybrid EKF-DQN Quadcopter Stabilization",
-    "video": null
-  },
-  {
-    "repo": "Fuzzy-PID-in-Temperature-Control-in-MatLAB-and-TIA-Portal",
-    "url": "https://github.com/Masimba249/Fuzzy-PID-in-Temperature-Control-in-MatLAB-and-TIA-Portal",
-    "displayName": "Fuzzy-PID Temperature Control",
-    "video": null
-  },
-  {
     "repo": "Multirobot-Adaptive-Control-with-Reinforcement-Learning",
     "url": "https://github.com/Masimba249/Multirobot-Adaptive-Control-with-Reinforcement-Learning",
     "displayName": "Multi-Robot Adaptive RL Control",
@@ -43,18 +25,6 @@
       "type": "file",
       "url": "https://raw.githubusercontent.com/Masimba249/Multirobot-Adaptive-Control-with-Reinforcement-Learning/main/Demo.mp4"
     }
-  },
-  {
-    "repo": "Implementation-of-AI-in-Fault-Detection",
-    "url": "https://github.com/Masimba249/Implementation-of-AI-in-Fault-Detection",
-    "displayName": "AI Fault Detection — Power Systems",
-    "video": null
-  },
-  {
-    "repo": "AI-Enabled-NICU-Monitor-Design",
-    "url": "https://github.com/Masimba249/AI-Enabled-NICU-Monitor-Design",
-    "displayName": "AI-Enabled NICU Monitor Design",
-    "video": null
   },
   {
     "repo": "Motion-Planning-of-a-Trotbot-in-ROS-and-Python2",
@@ -73,6 +43,36 @@
       "type": "file",
       "url": "https://raw.githubusercontent.com/Masimba249/Complementary-Pulse-Generator-Timer-System/main/Display2.mp4"
     }
+  },
+  {
+    "repo": "AI-Powered-Predictive-Sensor-Node",
+    "url": "https://github.com/Masimba249/AI-Powered-Predictive-Sensor-Node",
+    "displayName": "AI-Powered Predictive Sensor Node",
+    "video": null
+  },
+  {
+    "repo": "Hybrid-EKF-DQN-Model-for-Real-time-Stabilization",
+    "url": "https://github.com/Masimba249/Hybrid-EKF-DQN-Model-for-Real-time-Stabilization",
+    "displayName": "Hybrid EKF-DQN Quadcopter Stabilization",
+    "video": null
+  },
+  {
+    "repo": "Fuzzy-PID-in-Temperature-Control-in-MatLAB-and-TIA-Portal",
+    "url": "https://github.com/Masimba249/Fuzzy-PID-in-Temperature-Control-in-MatLAB-and-TIA-Portal",
+    "displayName": "Fuzzy-PID Temperature Control",
+    "video": null
+  },
+  {
+    "repo": "Implementation-of-AI-in-Fault-Detection",
+    "url": "https://github.com/Masimba249/Implementation-of-AI-in-Fault-Detection",
+    "displayName": "AI Fault Detection — Power Systems",
+    "video": null
+  },
+  {
+    "repo": "AI-Enabled-NICU-Monitor-Design",
+    "url": "https://github.com/Masimba249/AI-Enabled-NICU-Monitor-Design",
+    "displayName": "AI-Enabled NICU Monitor Design",
+    "video": null
   },
   {
     "repo": "Automatic-Vessel-Protection-System-in-AVP",
