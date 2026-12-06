@@ -9,6 +9,15 @@ const GITHUB_USER = 'Masimba249';
 const TOKEN = process.env.GITHUB_TOKEN;
 const API_HEADERS = TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {};
 
+// Repos whose README has several demo videos and the one to show is not the
+// first. These skip README scraping entirely.
+const VIDEO_OVERRIDES = {
+  'Camera-based-ground-truth-as-a-test-oracle-for-motion-control': {
+    type: 'file',
+    url: 'https://raw.githubusercontent.com/Masimba249/Camera-based-ground-truth-as-a-test-oracle-for-motion-control/main/docs/media/video_demo_2.webm'
+  }
+};
+
 function githubBlobToRaw(url) {
   const m = url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i);
   if (!m) return url;
@@ -91,8 +100,8 @@ async function main() {
   const results = [];
 
   for (const project of projects) {
-    let video = null;
-    try {
+    let video = VIDEO_OVERRIDES[project.repo] || null;
+    if (!video) try {
       const readmeRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${project.repo}/readme`, {
         headers: { ...API_HEADERS, Accept: 'application/vnd.github.v3.raw' }
       });

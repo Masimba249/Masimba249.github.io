@@ -1,5 +1,14 @@
 [
   {
+    "repo": "Camera-based-ground-truth-as-a-test-oracle-for-motion-control",
+    "url": "https://github.com/Masimba249/Camera-based-ground-truth-as-a-test-oracle-for-motion-control",
+    "displayName": "Camera-Based Test Oracle for Motion Control",
+    "video": {
+      "type": "file",
+      "url": "https://raw.githubusercontent.com/Masimba249/Camera-based-ground-truth-as-a-test-oracle-for-motion-control/main/docs/media/video_demo_2.webm"
+    }
+  },
+  {
     "repo": "AI-Powered-Predictive-Sensor-Node",
     "url": "https://github.com/Masimba249/AI-Powered-Predictive-Sensor-Node",
     "displayName": "AI-Powered Predictive Sensor Node",
