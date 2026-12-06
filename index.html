@@ -21,6 +21,35 @@
   <style>
     .demo-embed video,
     .demo-embed iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; background: #000; }
+    /* Project demonstrations panel */
+    .demos-panel { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); box-shadow: var(--shadow-card-value); overflow: hidden; }
+    .demos-head { padding: 1.5rem 1.5rem 1.25rem; border-bottom: 1px solid var(--border); }
+    .demos-eyebrow { margin-top: .4rem; font: 500 .7rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
+    .demos-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+    .demos-chip { padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--muted); color: var(--foreground); font-size: .78rem; font-weight: 500; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+    .demos-chip:hover { border-color: var(--primary); }
+    .demos-chip.is-active { background: var(--secondary); color: var(--primary); border-color: color-mix(in oklch, var(--primary) 35%, transparent); }
+    .demos-chip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+    .demos-featured { display: grid; gap: 1.25rem; padding: 1.5rem; border-bottom: 1px solid var(--border); }
+    .demos-featured .demo-embed { border-radius: .85rem; overflow: hidden; background: var(--hero); }
+    .demos-featured-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .35rem; }
+    .demos-featured-label { font-size: .85rem; font-weight: 600; color: var(--foreground); }
+    .demos-badge { padding: .15rem .6rem; border-radius: 999px; background: var(--muted); border: 1px solid var(--border); font-size: .7rem; font-weight: 600; color: var(--muted-foreground); }
+    .demos-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
+    .demos-tags span { padding: .15rem .6rem; border-radius: 999px; background: var(--muted); border: 1px solid var(--border); font-size: .7rem; font-weight: 500; color: var(--foreground); }
+    @media (min-width: 1024px) {
+      .demos-featured { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: center; gap: 2rem; }
+    }
+    .demos-more { padding: 1.5rem; }
+    .demos-more-title { font-size: .95rem; font-weight: 600; color: var(--foreground); margin-bottom: 1rem; }
+    .demos-grid { display: grid; gap: 1.25rem; }
+    @media (min-width: 640px) { .demos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .demo-tile .demo-embed { border-radius: .75rem; overflow: hidden; background: var(--hero); }
+    .demo-tile-title { margin-top: .65rem; font-size: .95rem; font-weight: 600; line-height: 1.35; color: var(--foreground); }
+    .demo-tile-title a:hover { color: var(--primary); text-decoration: underline; }
+    .demo-tile-sub { font-size: .78rem; color: var(--muted-foreground); }
+    .demo-card.is-filtered { display: none; }
+    .demos-empty { font-size: .85rem; color: var(--muted-foreground); }
   </style>
 <style>
   /* Project cards: "Download PDF" button (sits beside the card link, since links cannot nest) */
@@ -703,100 +732,99 @@
                 <div id="latest-repos-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
               </div>
               <div id="demos" class="hidden">
-                <h3 class="reveal mt-16 font-display text-3xl font-medium md:text-4xl">Demo videos</h3>
-                <p class="mt-2 text-sm text-muted-foreground">Recorded runs on real hardware and in simulation, pulled automatically from each repository's README.</p>
-                <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Camera-based-ground-truth-as-a-test-oracle-for-motion-control">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">Camera-Based Test Oracle for Motion Control</h4>
-                      <a href="https://github.com/Masimba249/Camera-based-ground-truth-as-a-test-oracle-for-motion-control" data-project="Camera-Based Test Oracle for Motion Control" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
+                <div class="demos-panel reveal mt-16">
+                  <div class="demos-head">
+                    <h3 class="font-display text-3xl font-medium md:text-4xl">Project demonstrations</h3>
+                    <p class="demos-eyebrow">Real-world robotics · Simulation · Autonomous systems</p>
+                    <p class="mt-2 text-sm text-muted-foreground">Explore my engineering projects through recorded demonstrations.</p>
+                    <div class="demos-filters" role="group" aria-label="Filter demonstrations">
+                      <button type="button" class="demos-chip is-active" data-filter="all" aria-pressed="true">All projects</button>
+                      <button type="button" class="demos-chip" data-filter="computer-vision" aria-pressed="false">Computer Vision</button>
+                      <button type="button" class="demos-chip" data-filter="navigation" aria-pressed="false">Navigation</button>
+                      <button type="button" class="demos-chip" data-filter="motion-planning" aria-pressed="false">Motion Planning</button>
+                      <button type="button" class="demos-chip" data-filter="learning" aria-pressed="false">Learning &amp; Control</button>
+                      <button type="button" class="demos-chip" data-filter="embedded" aria-pressed="false">Embedded Hardware</button>
+                    </div>
+                  </div>
+                  <article class="demo-card demos-featured hidden" data-repo="Camera-based-ground-truth-as-a-test-oracle-for-motion-control" data-tags="computer-vision motion-planning">
+                    <div class="demo-embed aspect-video"></div>
+                    <div class="demos-featured-body">
+                      <div class="demos-featured-top">
+                        <p class="demos-featured-label">Featured demonstration</p>
+                        <span class="demos-badge">Featured</span>
+                      </div>
+                      <h4 class="font-display text-2xl font-medium leading-snug text-foreground">Camera-Based Test Oracle for Motion Control</h4>
+                      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">An overhead camera tracks an ArUco marker as ground truth that is independent of the robot's own odometry. A sequential statistical test then accepts or rejects a motion-control release from as few runs as possible. Shown here: the Waveshare UGV Beast in Gazebo, with RViz drawing odometry (red), the camera oracle (green) and the true path (blue).</p>
+                      <div class="demos-tags"><span>Computer Vision</span><span>Motion Control</span><span>ROS 2 · Gazebo</span></div>
+                      <a href="https://github.com/Masimba249/Camera-based-ground-truth-as-a-test-oracle-for-motion-control" data-project="Camera-Based Test Oracle for Motion Control" target="_blank" rel="noreferrer" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
                     </div>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="AI-Powered-Predictive-Sensor-Node">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">AI-Powered Predictive Sensor Node</h4>
-                      <a href="https://github.com/Masimba249/AI-Powered-Predictive-Sensor-Node" data-project="AI-Powered Predictive Sensor Node" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <div class="demos-more">
+                    <h4 class="demos-more-title">Explore more demonstrations</h4>
+                    <div class="demos-grid">
+                  <article class="demo-card demo-tile hidden" data-repo="SLAM-Navigation-in-ROS2-navigation" data-tags="navigation">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/SLAM-Navigation-in-ROS2-navigation" data-project="SLAM Navigation in ROS2" target="_blank" rel="noreferrer">SLAM Navigation in ROS2</a></h5>
+                    <p class="demo-tile-sub">Autonomous navigation</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="SLAM-Navigation-in-ROS2-navigation">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">SLAM Navigation in ROS2</h4>
-                      <a href="https://github.com/Masimba249/SLAM-Navigation-in-ROS2-navigation" data-project="SLAM Navigation in ROS2" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="Multirobot-Adaptive-Control-with-Reinforcement-Learning" data-tags="learning">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/Multirobot-Adaptive-Control-with-Reinforcement-Learning" data-project="Multi-Robot Adaptive RL Control" target="_blank" rel="noreferrer">Multi-Robot Adaptive RL Control</a></h5>
+                    <p class="demo-tile-sub">Multi-agent learning</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Hybrid-EKF-DQN-Model-for-Real-time-Stabilization">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">Hybrid EKF-DQN Quadcopter Stabilization</h4>
-                      <a href="https://github.com/Masimba249/Hybrid-EKF-DQN-Model-for-Real-time-Stabilization" data-project="Hybrid EKF-DQN Quadcopter Stabilization" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="Motion-Planning-of-a-Trotbot-in-ROS-and-Python2" data-tags="motion-planning">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/Motion-Planning-of-a-Trotbot-in-ROS-and-Python2" data-project="TrotBot Motion Planning — ROS" target="_blank" rel="noreferrer">TrotBot Motion Planning — ROS</a></h5>
+                    <p class="demo-tile-sub">Legged motion planning</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Fuzzy-PID-in-Temperature-Control-in-MatLAB-and-TIA-Portal">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">Fuzzy-PID Temperature Control</h4>
-                      <a href="https://github.com/Masimba249/Fuzzy-PID-in-Temperature-Control-in-MatLAB-and-TIA-Portal" data-project="Fuzzy-PID Temperature Control" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="Complementary-Pulse-Generator-Timer-System" data-tags="embedded">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/Complementary-Pulse-Generator-Timer-System" data-project="Complementary Pulse Generator" target="_blank" rel="noreferrer">Complementary Pulse Generator</a></h5>
+                    <p class="demo-tile-sub">Timer and pulse electronics</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Multirobot-Adaptive-Control-with-Reinforcement-Learning">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">Multi-Robot Adaptive RL Control</h4>
-                      <a href="https://github.com/Masimba249/Multirobot-Adaptive-Control-with-Reinforcement-Learning" data-project="Multi-Robot Adaptive RL Control" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="AI-Powered-Predictive-Sensor-Node" data-tags="embedded learning">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/AI-Powered-Predictive-Sensor-Node" data-project="AI-Powered Predictive Sensor Node" target="_blank" rel="noreferrer">AI-Powered Predictive Sensor Node</a></h5>
+                    <p class="demo-tile-sub">Embedded TinyML</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Implementation-of-AI-in-Fault-Detection">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">AI Fault Detection — Power Systems</h4>
-                      <a href="https://github.com/Masimba249/Implementation-of-AI-in-Fault-Detection" data-project="AI Fault Detection — Power Systems" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="Hybrid-EKF-DQN-Model-for-Real-time-Stabilization" data-tags="learning">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/Hybrid-EKF-DQN-Model-for-Real-time-Stabilization" data-project="Hybrid EKF-DQN Quadcopter Stabilization" target="_blank" rel="noreferrer">Hybrid EKF-DQN Quadcopter Stabilization</a></h5>
+                    <p class="demo-tile-sub">UAV stabilization</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="AI-Enabled-NICU-Monitor-Design">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">AI-Enabled NICU Monitor Design</h4>
-                      <a href="https://github.com/Masimba249/AI-Enabled-NICU-Monitor-Design" data-project="AI-Enabled NICU Monitor Design" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="Fuzzy-PID-in-Temperature-Control-in-MatLAB-and-TIA-Portal" data-tags="learning">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/Fuzzy-PID-in-Temperature-Control-in-MatLAB-and-TIA-Portal" data-project="Fuzzy-PID Temperature Control" target="_blank" rel="noreferrer">Fuzzy-PID Temperature Control</a></h5>
+                    <p class="demo-tile-sub">Process control</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Motion-Planning-of-a-Trotbot-in-ROS-and-Python2">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">TrotBot Motion Planning — ROS</h4>
-                      <a href="https://github.com/Masimba249/Motion-Planning-of-a-Trotbot-in-ROS-and-Python2" data-project="TrotBot Motion Planning — ROS" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="Implementation-of-AI-in-Fault-Detection" data-tags="learning">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/Implementation-of-AI-in-Fault-Detection" data-project="AI Fault Detection — Power Systems" target="_blank" rel="noreferrer">AI Fault Detection — Power Systems</a></h5>
+                    <p class="demo-tile-sub">Fault diagnosis</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Complementary-Pulse-Generator-Timer-System">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">Complementary Pulse Generator</h4>
-                      <a href="https://github.com/Masimba249/Complementary-Pulse-Generator-Timer-System" data-project="Complementary Pulse Generator" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="AI-Enabled-NICU-Monitor-Design" data-tags="embedded">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/AI-Enabled-NICU-Monitor-Design" data-project="AI-Enabled NICU Monitor Design" target="_blank" rel="noreferrer">AI-Enabled NICU Monitor Design</a></h5>
+                    <p class="demo-tile-sub">Medical embedded system</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Automatic-Vessel-Protection-System-in-AVP">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">Automatic Vessel Protection System</h4>
-                      <a href="https://github.com/Masimba249/Automatic-Vessel-Protection-System-in-AVP" data-project="Automatic Vessel Protection System" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="Automatic-Vessel-Protection-System-in-AVP" data-tags="embedded">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/Automatic-Vessel-Protection-System-in-AVP" data-project="Automatic Vessel Protection System" target="_blank" rel="noreferrer">Automatic Vessel Protection System</a></h5>
+                    <p class="demo-tile-sub">Protection electronics</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Heart_Disease_Prediction_using_Machine_Learning">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">Heart Disease Prediction — ML</h4>
-                      <a href="https://github.com/Masimba249/Heart_Disease_Prediction_using_Machine_Learning" data-project="Heart Disease Prediction — ML" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="Heart_Disease_Prediction_using_Machine_Learning" data-tags="learning">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/Heart_Disease_Prediction_using_Machine_Learning" data-project="Heart Disease Prediction — ML" target="_blank" rel="noreferrer">Heart Disease Prediction — ML</a></h5>
+                    <p class="demo-tile-sub">Machine learning</p>
                   </article>
-                  <article class="demo-card hidden overflow-hidden rounded-2xl border border-border bg-card shadow-card" data-repo="Quantus-Prime-Solutions">
-                    <div class="demo-embed aspect-video bg-hero"></div>
-                    <div class="p-5">
-                      <h4 class="font-display text-lg font-medium leading-snug text-foreground">Quantus Prime Solutions</h4>
-                      <a href="https://github.com/Masimba249/Quantus-Prime-Solutions" data-project="Quantus Prime Solutions" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">View repository →</a>
-                    </div>
+                  <article class="demo-card demo-tile hidden" data-repo="Quantus-Prime-Solutions" data-tags="">
+                    <div class="demo-embed aspect-video"></div>
+                    <h5 class="demo-tile-title"><a href="https://github.com/Masimba249/Quantus-Prime-Solutions" data-project="Quantus Prime Solutions" target="_blank" rel="noreferrer">Quantus Prime Solutions</a></h5>
+                    <p class="demo-tile-sub">Software project</p>
                   </article>
+                    </div>
+                    <p class="demos-empty hidden">No demonstrations in this category yet.</p>
+                  </div>
                 </div>
               </div>
             </section>
@@ -957,13 +985,45 @@
         el.allowFullscreen = true;
       } else {
         el = document.createElement('video');
-        el.src = video.url;
+        // '#t=0.1' makes browsers decode and show a frame as the thumbnail.
+        el.src = video.url + '#t=0.1';
         el.controls = true;
         el.preload = 'metadata';
         el.playsInline = true;
         attachVideoMimeFallback(el, video.url);
       }
       return el;
+    }
+
+    // Category chips: show only cards whose data-tags include the chosen
+    // category. Chips for categories with no video yet are removed.
+    function setupDemoFilters() {
+      var root = document.getElementById('demos');
+      var cards = [].slice.call(root.querySelectorAll('.demo-card:not(.hidden)'));
+      var chips = [].slice.call(root.querySelectorAll('.demos-chip'));
+      var empty = root.querySelector('.demos-empty');
+      function tags(card) { return (card.getAttribute('data-tags') || '').split(/\s+/); }
+      chips.forEach(function(chip) {
+        var f = chip.getAttribute('data-filter');
+        if (f !== 'all' && !cards.some(function(c) { return tags(c).indexOf(f) !== -1; })) chip.remove();
+      });
+      root.querySelectorAll('.demos-chip').forEach(function(chip) {
+        chip.addEventListener('click', function() {
+          var f = chip.getAttribute('data-filter');
+          root.querySelectorAll('.demos-chip').forEach(function(c) {
+            var on = c === chip;
+            c.classList.toggle('is-active', on);
+            c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          var gridShown = 0;
+          cards.forEach(function(c) {
+            var match = f === 'all' || tags(c).indexOf(f) !== -1;
+            c.classList.toggle('is-filtered', !match);
+            if (match && c.classList.contains('demo-tile')) gridShown++;
+          });
+          empty.classList.toggle('hidden', gridShown > 0);
+        });
+      });
     }
 
     fetch('data/videos.json', { cache: 'no-store' })
@@ -979,6 +1039,7 @@
           shown++;
         });
         if (shown) document.getElementById('demos').classList.remove('hidden');
+        if (shown) setupDemoFilters();
       })
       .catch(function(e) { console.error('Failed to load demo videos:', e); });
   })();
