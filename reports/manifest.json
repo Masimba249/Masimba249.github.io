@@ -3,7 +3,7 @@
   "AI-Powered-Predictive-Sensor-Node": "1f13686bd0933a80931a39a5e00509bc57b9a85c5aa0163eab33569323015467",
   "AXI-Protocol-Implementation-on-FPGA-and-VHL": "aa24b44928083b0ce9fd1c90590c3ad8ceccd1957ab3df183c53134ec2523b81",
   "CANopen-drive-node-CiA-402-for-the-robocar": "de9002750391725b8d0ecafab4f702332017f1cc96d5bb6b412c59a485741d97",
-  "Camera-based-ground-truth-as-a-test-oracle-for-motion-control": "bc6487ab2b4e35f7d76183c52f1aee85f36a39588c186fbe0a5f690fd0655b6b",
+  "Camera-based-ground-truth-as-a-test-oracle-for-motion-control": "0eb690ff14957d0a71e10aca02e7cba4e153be53f42dbc8a8dc65020362efd6b",
   "Complementary-Pulse-Generator-Timer-System": "7309dde46156bd504217e30f028466c9de06a89ca30a6199ea4df309b19d9065",
   "FOC-Robot-Joint-Servo-Drive": "ac48a891d05a698ff981b518793f13991f1b4ffe801d0fa03feb971a70d85e93",
   "High-Power-Inverter-Schematic-Design": "e23af88f983c6a18495850378728c43debed0bbf250e8fe733c4d090ed71078a",
@@ -16,5 +16,5 @@
   "SLAM-Navigation-in-ROS2-navigation": "d1b3d46a28b3481c490ba5cc7afee13681e032d4a50209c375c5a251cb145ca5",
   "SoC-Design-for-AM6442-EtherCAT-Motion-Controller": "a23953ec8a0ae76654ca8a532172d00c6c7c2f04fee852cd67f81df66702117b",
   "Stereo-vision-obstacle-avoidance-with-a-deterministic-control-link": "11271feb8e76b12afa1f37417f5944281410fd79feb61c0b24f3a10393f7bb29",
-  "__portfolio__": "4a7ebc04dbe94fc5fa49fb0e8b6db771f20fc1c20afe1533ff7430041fd1420e"
+  "__portfolio__": "da7b964f2601f86f2da3b4e48462b68da2ba6ac7a6b594c308d14baf702d782e"
 }
